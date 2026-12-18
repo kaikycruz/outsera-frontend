@@ -1,0 +1,32 @@
+<div class="card">
+  <div class="card-body">
+    <h5 class="card-title">List movie winners by year</h5>
+    <div class="input-group mb-3">
+      <input type="number" placeholder="Search by year" [(ngModel)]="year" (keyup.enter)="search()" />
+      <button class="btn btn-primary" (click)="search()">Search</button>
+    </div>
+
+    <p *ngIf="loading" class="text-loading">Loading...</p>
+    <p *ngIf="error" class="text-error">Error loading data.</p>
+    <p *ngIf="searched && !loading && !error && movies.length === 0" class="text-loading">No winners found.</p>
+
+
+      <table class="table table-sm">
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Year</th>
+            <th>Title</th>
+          </tr>
+        </thead>
+        <tbody *ngIf="searched && !loading && !error && movies.length > 0">
+          <tr *ngFor="let i of movies">
+            <td>{{ i.id }}</td>
+            <td>{{ i.year }}</td>
+            <td>{{ i.title }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+  </div>
+</div>

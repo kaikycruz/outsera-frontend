@@ -1,0 +1,50 @@
+<div class="card">
+  <div class="card-body">
+    <h5 class="card-title">
+      Producers with longest and shortest interval between wins
+    </h5>
+    <p *ngIf="loading" class="text-loading">Loading...</p>
+    <p *ngIf="error" class="text-error">Error loading data.</p>
+
+    <ng-container *ngIf="!loading && !error">
+      <h6>Maximum</h6>
+      <table class="table table-sm">
+        <thead>
+          <tr>
+            <th>Producer</th>
+            <th>Interval</th>
+            <th>Previous Year</th>
+            <th>Following Year</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let i of maxInterval">
+            <td>{{ i.producer }}</td>
+            <td>{{ i.interval }}</td>
+            <td>{{ i.previousWin }}</td>
+            <td>{{ i.followingWin }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <h6>Minimum</h6>
+      <table class="table table-sm">
+        <thead>
+          <tr>
+            <th>Producer</th>
+            <th>Interval</th>
+            <th>Previous Year</th>
+            <th>Following Year</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let i of minInterval">
+            <td>{{ i.producer }}</td>
+            <td>{{ i.interval }}</td>
+            <td>{{ i.previousWin }}</td>
+            <td>{{ i.followingWin }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </ng-container>
+  </div>
+</div>

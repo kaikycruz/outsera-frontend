@@ -1,0 +1,19 @@
+<div class="card">
+  <div class="card-body">
+    <h5 class="card-title">Top 3 studios with winners</h5>
+    <p *ngIf="loading" class="text-loading">Loading...</p>
+    <p *ngIf="error" class="text-error">Error loading data.</p>
+
+    <table class="table table-sm" *ngIf="!loading && !error">
+      <thead>
+        <tr><th>Name</th><th>Win Count</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let i of studios">
+          <td>{{ i.name }}</td>
+          <td>{{ i.winCount }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

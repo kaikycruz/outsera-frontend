@@ -1,0 +1,19 @@
+<div class="card">
+  <div class="card-body">
+    <h5 class="card-title">List years with multiple winners</h5>
+    <p *ngIf="loading" class="text-loading">Loading...</p>
+    <p *ngIf="error" class="text-error">Error loading data.</p>
+
+    <table class="table table-sm" *ngIf="!loading && !error">
+      <thead>
+        <tr><th>Year</th><th>Win Count</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let i of years">
+          <td>{{ i.year }}</td>
+          <td>{{ i.winnerCount }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
