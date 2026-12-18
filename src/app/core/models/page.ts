@@ -1,7 +1,9 @@
-export interface Page<T> {
-  content: T[]
-  totalElements: number
-  totalPages: number
-  number: number
-  size: number
+export interface Page<Movie> {
+  content: Movie[];
+  totalElements: number;
+  totalPages: number;
+  number: number;
+  size: number;
 }
+
+

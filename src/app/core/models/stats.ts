@@ -1,29 +1,29 @@
 export interface YearWinCount {
-  year: number
-  winnerCount: number
+  year: number;
+  winnerCount: number;
 }
 
 export interface StudioWithWinCount {
-  name: string
-  winCount: number
+  name: string;
+  winCount: number;
 }
 
 export interface MaxMinWinIntervalForProducer {
-  min: ProducerInterval[]
-  max: ProducerInterval[]
+  min: ProducerInterval[];
+  max: ProducerInterval[];
 }
 
 export interface ProducerInterval {
-  producer: string
-  interval: number
-  previousWin: number
-  followingWin: number
+  producer: string;
+  interval: number;
+  previousWin: number;
+  followingWin: number;
 }
 
 export interface YearsWithMultipleWinners {
-  years: YearWinCount[]
+  years: YearWinCount[];
 }
 
 export interface StudioWithWinCountResponse {
-  studios: StudioWithWinCount[]
+  studios: StudioWithWinCount[];
 }
