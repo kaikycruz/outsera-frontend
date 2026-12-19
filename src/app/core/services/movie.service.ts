@@ -20,8 +20,8 @@ export class MovieService {
   getMovies(
     page: number,
     size: number,
-    winner?: boolean,
-    year?: number,
+    winner?: boolean | undefined,
+    year?: number | undefined,
   ): Observable<Page<Movie>> {
     let params = new HttpParams().set('page', page).set('size', size);
 

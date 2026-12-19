@@ -1,0 +1,62 @@
+<div class="card">
+  <div class="card-body">
+    <h5 class="card-title">List movies</h5>
+
+    <p *ngIf="loading" class="text-loading">Loading...</p>
+    <p *ngIf="error" class="text-error">Error loading data.</p>
+
+    <table class="table table-sm">
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>
+            Year
+            <input
+              type="number"
+              class="form-control form-control-sm mt-1"
+              placeholder="Filter by year"
+              [(ngModel)]="year"
+              (keyup.enter)="applyFilters()"
+            />
+          </th>
+          <th>Title</th>
+          <th>
+            Winner
+            <select
+              class="form-control form-control-sm mt-1"
+              [(ngModel)]="winner"
+              (change)="applyFilters()"
+            >
+              <option [ngValue]="undefined">Yes/No</option>
+              <option [ngValue]="true">Yes</option>
+              <option [ngValue]="false">No</option>
+            </select>
+          </th>
+        </tr>
+      </thead>
+      <tbody *ngIf="!loading && !error">
+        <tr *ngFor="let i of movies">
+          <td>{{ i.id }}</td>
+          <td>{{ i.year }}</td>
+          <td>{{ i.title }}</td>
+          <td>{{ i.winner ? 'Yes' : 'No'}}</td>
+        </tr>
+        <tr *ngIf="movies.length === 0">
+          <td colspan="4" class="text-center">No movies found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="d-flex justify-content-center align-items-center">
+    <button class="btn btn-outline-secondary btn-sm" (click)="goToPage(0)" [disabled]="page === 0">
+      First
+    </button>
+    <button class="btn btn-outline-secondary btn-sm ms-1" (click)="goToPage(page - 1)" [disabled]="page >= totalPages - 1">
+      Previous
+    </button>
+    <span class="mx-3">Page {{ page + 1 }} of {{ totalPages }}</span>
+    <button class="btn btn-outline-secondary btn-sm ms-1" (click)="goToPage(page + 1)" [disabled]="page === totalPages">
+      Next
+    </button>
+  </div>
+</div>

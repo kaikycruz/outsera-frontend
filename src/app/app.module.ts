@@ -10,6 +10,8 @@ import { TopStudiosComponent } from './dashboard/top-studios/top-studios.compone
 import { ProducerIntervalsComponent } from './dashboard/producer-intervals/producer-intervals.component';
 import { WinnersByYearComponent } from './dashboard/winners-by-year/winners-by-year.component';
 import { FormsModule } from '@angular/forms';
+import { MovieListComponent } from './movies/movie-list/movie-list.component';
+import { SidebarComponent } from './layout/sidebar/sidebar.component';
 
 @NgModule({
   declarations: [
@@ -18,7 +20,9 @@ import { FormsModule } from '@angular/forms';
     YearsWithMultipleWinnersComponent,
     TopStudiosComponent,
     ProducerIntervalsComponent,
-    WinnersByYearComponent
+    WinnersByYearComponent,
+    MovieListComponent,
+    SidebarComponent
   ],
   imports: [
     BrowserModule,
