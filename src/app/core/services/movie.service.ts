@@ -49,7 +49,8 @@ export class MovieService {
   }
 
   getWinnersByYear(year: number): Observable<Movie[]> {
-    return this.http.get<Movie[]>(`${this.baseUrl}/winnersByYear?year=${year}`);
+    const params = new HttpParams().set('year', year);
+    return this.http.get<Movie[]>(`${this.baseUrl}/winnersByYear`, { params });
   }
 
   getMaxMinWinInterval(): Observable<MaxMinWinIntervalForProducer> {
